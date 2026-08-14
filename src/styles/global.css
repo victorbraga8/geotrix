@@ -49,21 +49,26 @@ nav a:hover::after { right: 0; }
 
 .hero { min-height: 680px; padding: 54px 0 74px; display: grid; gap: 48px; align-items: center; }
 .hero-copy h1, .section-heading h2, .calculator-copy h2, .faq-title h2, .final-cta h2 { margin: 0; font-family: 'Manrope', sans-serif; font-weight: 800; letter-spacing: -.06em; line-height: .96; }
-.hero-copy h1 { max-width: 700px; font-size: clamp(3.6rem, 15vw, 6.8rem); }
-.hero-copy h1 span { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+.hero-copy h1 { max-width: 700px; display: flex; flex-wrap: wrap; gap: .05em .18em; font-size: clamp(2rem, 10.5vw, 5.5rem); }
+.headline-solid, .outline-heading { display: inline-block; white-space: nowrap; }
+.outline-heading { color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.5px var(--ink); paint-order: stroke fill; letter-spacing: -.04em; text-shadow: 0 0 .01px var(--ink); }
 .hero-lead { max-width: 620px; margin: 26px 0; color: #464945; font-size: 18px; line-height: 1.6; }
 .hero-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .hero-proof { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 11px 20px; color: #4b4e49; font-size: 13px; font-weight: 600; }
 .hero-proof span { display: flex; align-items: center; gap: 7px; }
 .hero-proof svg { padding: 2px; color: #fff; background: var(--ink); border-radius: 50%; }
 
-.hero-product { min-width: 0; overflow: hidden; background: var(--acid); border: 1px solid #d7d400; border-radius: 24px; box-shadow: var(--shadow); }
+.hero-product { --tilt-x: 0deg; --tilt-y: 0deg; --pointer-x: 50%; --pointer-y: 42%; min-width: 0; overflow: hidden; background: var(--acid); border: 1px solid #d7d400; border-radius: 24px; box-shadow: var(--shadow); transform: perspective(1200px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); transform-style: preserve-3d; transition: transform .28s ease-out, box-shadow .28s ease-out; will-change: transform; }
+.hero-product:hover { box-shadow: 0 34px 84px rgba(12, 13, 13, .23); }
 .hero-card-top { min-height: 53px; padding: 0 18px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(0, 0, 0, .16); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
 .hero-card-top strong { margin-left: auto; font-family: 'Manrope', sans-serif; }
 .live-dot { width: 8px; height: 8px; background: var(--green); border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px rgba(0, 0, 0, .25); }
-.hero-visual { position: relative; min-height: 330px; display: grid; place-items: center; isolation: isolate; }
-.hero-visual img { position: relative; z-index: 3; width: min(94%, 470px); height: auto; object-fit: contain; filter: drop-shadow(0 24px 18px rgba(0, 0, 0, .2)); transform: rotate(-2deg) scale(1.04); }
+.hero-visual { position: relative; min-height: 330px; display: grid; place-items: center; overflow: hidden; isolation: isolate; perspective: 900px; transform-style: preserve-3d; cursor: crosshair; }
+.hero-visual::before { position: absolute; z-index: -1; content: ''; inset: 0; background: radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(255, 255, 255, .94), transparent 36%); transition: background-position .15s ease-out; }
+.hero-visual img { position: relative; z-index: 3; width: min(94%, 470px); height: auto; object-fit: contain; filter: drop-shadow(0 24px 18px rgba(0, 0, 0, .2)); transform: translateZ(42px) rotate(-2deg) rotateY(calc(var(--tilt-y) * -.3)) scale(1.04); transition: transform .28s ease-out; }
 .hero-word { position: absolute; z-index: -1; top: 26px; left: -4px; color: rgba(255, 255, 255, .58); font-family: 'Manrope', sans-serif; font-size: clamp(3rem, 14vw, 6.5rem); font-weight: 800; letter-spacing: -.08em; writing-mode: vertical-rl; }
+.hero-light { position: absolute; z-index: -1; width: 260px; aspect-ratio: 1; background: rgba(255, 255, 255, .4); border-radius: 50%; filter: blur(20px); transform: translateZ(-60px); }
+.hero-grid { position: absolute; z-index: -2; width: 160%; height: 110%; background-image: linear-gradient(rgba(0, 0, 0, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, .09) 1px, transparent 1px); background-size: 28px 28px; mask-image: linear-gradient(to bottom, transparent, #000 30%, transparent); opacity: .5; transform: perspective(520px) rotateX(63deg) translateY(38%); transform-origin: center bottom; }
 .orbit { position: absolute; z-index: -1; border: 1px solid rgba(0, 0, 0, .22); border-radius: 50%; }
 .orbit-one { width: 260px; height: 260px; }
 .orbit-two { width: 350px; height: 350px; }
@@ -161,8 +166,7 @@ nav a:hover::after { right: 0; }
 
 .final-cta { position: relative; overflow: hidden; padding-block: 88px; background: var(--acid); }
 .final-inner { position: relative; z-index: 2; }
-.final-cta h2 { max-width: 900px; font-size: clamp(3rem, 13vw, 7.4rem); }
-.final-cta h2 span { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+.final-cta h2 { max-width: 900px; display: flex; flex-wrap: wrap; gap: .05em .18em; font-size: clamp(1.75rem, 7.4vw, 5.8rem); }
 .final-cta p { max-width: 610px; margin: 24px 0; font-size: 18px; line-height: 1.6; }
 .final-bolt { position: absolute; right: -90px; top: 50%; color: rgba(255, 255, 255, .62); transform: translateY(-50%) rotate(12deg); }
 .contact-line { margin-top: 28px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 700; }
@@ -197,7 +201,7 @@ footer { padding: 46px 0 100px; color: #fff; background: var(--ink); }
   nav { display: flex; }
   .button-small { display: inline-flex; }
   .hero { grid-template-columns: 1.03fr .97fr; gap: 56px; }
-  .hero-copy h1 { font-size: clamp(4.7rem, 7.5vw, 7rem); }
+  .hero-copy h1 { font-size: clamp(4rem, 5.4vw, 5.5rem); }
   .hero-visual { min-height: 420px; }
   .section-heading { grid-template-columns: 1.15fr .85fr; align-items: end; }
   .product-grid { grid-template-columns: repeat(3, 1fr); }
@@ -210,5 +214,5 @@ footer { padding: 46px 0 100px; color: #fff; background: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }

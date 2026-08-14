@@ -103,8 +103,9 @@ const faqs = [
     <meta property="og:title" content="Gotrix São Gonçalo | Sua rotina, agora elétrica" />
     <meta property="og:description" content="Compare modelos, entenda o custo da sua rotina e fale com quem entende de mobilidade elétrica." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/og.png" />
+    <meta property="og:image" content="https://gotrix-sao-goncalo.com.br/og-premium.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://gotrix-sao-goncalo.com.br/og-premium.png" />
     <link rel="icon" href="/images/gotrix-logo.webp" />
     <title>Gotrix São Gonçalo | Motos e Bikes Elétricas</title>
   </head>
@@ -133,7 +134,7 @@ const faqs = [
       <section class="hero section-shell">
         <div class="hero-copy">
           <div class="eyebrow"><Zap size={15} fill="currentColor" /> Mobilidade elétrica sem enrolação</div>
-          <h1>Menos posto.<br /><span>Mais caminho.</span></h1>
+          <h1><span class="headline-solid">Menos posto.</span><span class="outline-heading">Mais caminho.</span></h1>
           <p class="hero-lead">Descubra o veículo elétrico que encaixa na sua rotina — com orientação de verdade, suporte local e opções para cada jeito de se mover.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#modelos">Ver modelos <ArrowRight size={19} /></a>
@@ -146,14 +147,16 @@ const faqs = [
           </div>
         </div>
 
-        <div class="hero-product">
+        <div class="hero-product" data-tilt-card>
           <div class="hero-card-top">
             <span class="live-dot"></span>
             <span>Destaque da semana</span>
             <strong>X11 3000W</strong>
           </div>
-          <div class="hero-visual">
+          <div class="hero-visual" data-tilt-surface>
             <div class="hero-word" aria-hidden="true">ELÉTRICA</div>
+            <div class="hero-light" aria-hidden="true"></div>
+            <div class="hero-grid" aria-hidden="true"></div>
             <div class="orbit orbit-one"></div>
             <div class="orbit orbit-two"></div>
             <img src="/images/x11-3000.png" alt="Scooter elétrica Gotrix X11 3000W" width="800" height="800" fetchpriority="high" />
@@ -289,7 +292,7 @@ const faqs = [
         <div class="final-bolt" aria-hidden="true"><Zap size={280} fill="currentColor" /></div>
         <div class="section-shell final-inner">
           <span class="section-kicker">Pronto para sair na frente?</span>
-          <h2>Sua rotina pode ficar<br /><span>mais leve hoje.</span></h2>
+          <h2><span class="headline-solid">Sua rotina pode ficar</span><span class="outline-heading">mais leve hoje.</span></h2>
           <p>Fale com a Gotrix São Gonçalo, receba o catálogo e descubra qual modelo faz sentido para você.</p>
           <a class="button button-dark button-large" href={wa('Olá! Quero receber o catálogo e encontrar minha Gotrix ideal.')} target="_blank" rel="noreferrer"><MessageCircle size={21} /> Falar com a equipe agora</a>
           <div class="contact-line"><span><MapPin size={17} /> R. Dr. Alfredo Backer, 579 — Alcântara</span><span>Seg–Sáb • Consulte o horário</span></div>
@@ -343,6 +346,38 @@ const faqs = [
       };
       Object.values(fields).forEach((field) => field.addEventListener('input', updateCalculator));
       updateCalculator();
+
+      const tiltCard = document.querySelector('[data-tilt-card]');
+      const tiltSurface = document.querySelector('[data-tilt-surface]');
+      const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (tiltCard && tiltSurface && canTilt) {
+        let frame;
+
+        const resetTilt = () => {
+          tiltCard.style.removeProperty('--tilt-x');
+          tiltCard.style.removeProperty('--tilt-y');
+          tiltCard.style.removeProperty('--pointer-x');
+          tiltCard.style.removeProperty('--pointer-y');
+        };
+
+        tiltSurface.addEventListener('pointermove', (event) => {
+          const bounds = tiltSurface.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width;
+          const y = (event.clientY - bounds.top) / bounds.height;
+
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(() => {
+            tiltCard.style.setProperty('--tilt-x', `${(y - .5) * -9}deg`);
+            tiltCard.style.setProperty('--tilt-y', `${(x - .5) * 12}deg`);
+            tiltCard.style.setProperty('--pointer-x', `${x * 100}%`);
+            tiltCard.style.setProperty('--pointer-y', `${y * 100}%`);
+          });
+        });
+
+        tiltSurface.addEventListener('pointerleave', resetTilt);
+      }
     </script>
   </body>
 </html>
