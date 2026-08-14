@@ -1,0 +1,16 @@
+{
+  "name": "gotrix-sao-goncalo-landing",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.5.1",
+    "astro": "^5.13.5",
+    "lucide-astro": "^0.544.0"
+  }
+}

@@ -1,0 +1,348 @@
+---
+import {
+  ArrowRight,
+  BatteryCharging,
+  Bike,
+  Check,
+  ChevronDown,
+  Gauge,
+  Instagram,
+  Leaf,
+  MapPin,
+  MessageCircle,
+  ShieldCheck,
+  Sparkles,
+  Timer,
+  Wrench,
+  Zap,
+} from 'lucide-astro';
+import '../styles/global.css';
+
+const whatsapp = 'https://wa.me/5521970505757';
+const wa = (message) => `${whatsapp}?text=${encodeURIComponent(message)}`;
+
+const products = [
+  {
+    name: 'X10 Mini',
+    category: 'urbano',
+    tag: 'Compacta e completa',
+    image: '/images/x10-mini.png',
+    speed: '32 km/h',
+    range: 'até 50 km',
+    power: '1000 W',
+    fit: 'Para rotina, faculdade e pequenas distâncias',
+  },
+  {
+    name: 'X11 1000W',
+    category: 'urbano',
+    tag: 'Conforto no dia a dia',
+    image: '/images/x11-1000.png',
+    speed: '32 km/h',
+    range: 'até 40 km',
+    power: '1000 W',
+    fit: 'Para quem quer banco confortável e praticidade',
+  },
+  {
+    name: 'X11 2000W',
+    category: 'performance',
+    tag: 'Equilíbrio ideal',
+    image: '/images/x11-2000.png',
+    speed: '60 km/h',
+    range: 'até 40 km',
+    power: '2000 W',
+    fit: 'Para trajetos maiores e mais agilidade',
+  },
+  {
+    name: 'X11 3000W',
+    category: 'performance',
+    tag: 'Favorita da potência',
+    image: '/images/x11-3000.png',
+    speed: '70 km/h',
+    range: 'até 50 km',
+    power: '3000 W',
+    fit: 'Para quem quer presença e desempenho',
+  },
+  {
+    name: 'Sport 701',
+    category: 'performance',
+    tag: 'Esportiva urbana',
+    image: '/images/sport-701.png',
+    speed: '70 km/h',
+    range: 'até 60 km',
+    power: '3000 W',
+    fit: 'Para uma pilotagem mais esportiva',
+  },
+  {
+    name: 'Sport Pro',
+    category: 'performance',
+    tag: 'Máxima performance',
+    image: '/images/sport-pro.png',
+    speed: '75 km/h',
+    range: 'até 60 km',
+    power: '3000 W',
+    fit: 'Para elevar potência, alcance e estilo',
+  },
+];
+
+const faqs = [
+  ['Qual modelo combina com a minha rotina?', 'Conte ao nosso time sua distância diária, tipo de trajeto e prioridade. Em poucos minutos, indicamos as opções mais adequadas e explicamos as diferenças sem empurrar o modelo mais caro.'],
+  ['Posso carregar em tomada comum?', 'A maioria dos modelos pode ser carregada em tomadas 110 V ou 220 V com o carregador apropriado. Confirme o procedimento e o tempo de carga do modelo escolhido com a equipe.'],
+  ['Vocês têm assistência técnica?', 'Sim. A unidade de São Gonçalo oferece acessórios, peças e assistência técnica para dar suporte também depois da compra.'],
+  ['Como funciona a entrega?', 'Você pode retirar na loja ou consultar entrega para o seu endereço. O prazo e o valor são confirmados no atendimento conforme modelo e região.'],
+  ['Quais modelos exigem habilitação e documentação?', 'Isso varia conforme a categoria e as características do veículo. Nossa equipe explica o enquadramento de cada opção antes da compra para você decidir com segurança.'],
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#f2ee00" />
+    <meta name="description" content="Motos, scooters e bikes elétricas em São Gonçalo. Compare modelos Gotrix, tire dúvidas e receba uma recomendação pelo WhatsApp." />
+    <meta property="og:title" content="Gotrix São Gonçalo | Sua rotina, agora elétrica" />
+    <meta property="og:description" content="Compare modelos, entenda o custo da sua rotina e fale com quem entende de mobilidade elétrica." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/images/gotrix-logo.webp" />
+    <title>Gotrix São Gonçalo | Motos e Bikes Elétricas</title>
+  </head>
+  <body>
+    <div class="topbar">
+      <span><MapPin size={14} stroke-width={2.4} /> Alcântara, São Gonçalo</span>
+      <span class="topbar-note">Pronta entrega • Assistência técnica</span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Gotrix São Gonçalo — início">
+        <img src="/images/gotrix-logo.webp" alt="Gotrix" width="164" height="54" />
+        <span>São Gonçalo</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#modelos">Modelos</a>
+        <a href="#economia">Economia</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a class="button button-small button-dark" href={wa('Olá! Vim pelo site da Gotrix São Gonçalo e quero ajuda para escolher meu modelo.')} target="_blank" rel="noreferrer">
+        Falar com especialista <ArrowRight size={17} />
+      </a>
+    </header>
+
+    <main id="inicio">
+      <section class="hero section-shell">
+        <div class="hero-copy">
+          <div class="eyebrow"><Zap size={15} fill="currentColor" /> Mobilidade elétrica sem enrolação</div>
+          <h1>Menos posto.<br /><span>Mais caminho.</span></h1>
+          <p class="hero-lead">Descubra o veículo elétrico que encaixa na sua rotina — com orientação de verdade, suporte local e opções para cada jeito de se mover.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#modelos">Ver modelos <ArrowRight size={19} /></a>
+            <a class="text-link" href={wa('Olá! Quero saber qual modelo Gotrix combina mais com a minha rotina.')} target="_blank" rel="noreferrer"><MessageCircle size={19} /> Quero uma recomendação</a>
+          </div>
+          <div class="hero-proof" aria-label="Diferenciais da loja">
+            <span><Check size={16} /> Atendimento local</span>
+            <span><Check size={16} /> Pós-venda de verdade</span>
+            <span><Check size={16} /> Compare antes de decidir</span>
+          </div>
+        </div>
+
+        <div class="hero-product">
+          <div class="hero-card-top">
+            <span class="live-dot"></span>
+            <span>Destaque da semana</span>
+            <strong>X11 3000W</strong>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-word" aria-hidden="true">ELÉTRICA</div>
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <img src="/images/x11-3000.png" alt="Scooter elétrica Gotrix X11 3000W" width="800" height="800" fetchpriority="high" />
+            <span class="power-stamp"><Zap size={21} fill="currentColor" /> 3000W</span>
+          </div>
+          <div class="hero-specs">
+            <div><strong>70</strong><span>km/h*</span></div>
+            <div><strong>50</strong><span>km de autonomia*</span></div>
+            <div><strong>6–8h</strong><span>recarga*</span></div>
+          </div>
+          <a class="hero-card-link" href={wa('Olá! Quero conhecer as condições da Gotrix X11 3000W.')} target="_blank" rel="noreferrer">Consultar condição local <ArrowRight size={18} /></a>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Provas de confiança">
+        <div><strong>16,8 mil+</strong><span>pessoas acompanham a loja</span></div>
+        <div><Wrench size={24} /><span><strong>Assistência técnica</strong> perto de você</span></div>
+        <div><ShieldCheck size={24} /><span><strong>Compra orientada</strong> do primeiro contato ao pós-venda</span></div>
+      </section>
+
+      <section class="catalog section-shell" id="modelos">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Escolha com clareza</span>
+            <h2>Uma Gotrix para<br />cada ritmo.</h2>
+          </div>
+          <p>Compare os pontos que realmente mudam sua rotina. Se ainda estiver em dúvida, nosso time ajuda a traduzir ficha técnica em decisão.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filtrar modelos">
+          <button class="filter active" data-filter="all" type="button">Todos</button>
+          <button class="filter" data-filter="urbano" type="button">Urbano leve</button>
+          <button class="filter" data-filter="performance" type="button">Performance</button>
+        </div>
+
+        <div class="product-grid" aria-live="polite">
+          {products.map((product, index) => (
+            <article class={`product-card ${index === 3 ? 'featured' : ''}`} data-category={product.category}>
+              <div class="product-topline">
+                <span>{product.tag}</span>
+                {index === 3 && <span class="most-wanted">Mais desejada</span>}
+              </div>
+              <div class="product-image-wrap">
+                <span class="product-index">0{index + 1}</span>
+                <img src={product.image} alt={`Gotrix ${product.name}`} width="800" height="800" loading={index < 2 ? 'eager' : 'lazy'} />
+              </div>
+              <div class="product-content">
+                <h3>{product.name}</h3>
+                <p>{product.fit}</p>
+                <div class="spec-grid">
+                  <span><Gauge size={17} /><strong>{product.speed}</strong>velocidade*</span>
+                  <span><BatteryCharging size={17} /><strong>{product.range}</strong>alcance*</span>
+                  <span><Zap size={17} /><strong>{product.power}</strong>potência</span>
+                </div>
+                <a href={wa(`Olá! Vim pelo site e quero receber as condições da Gotrix ${product.name}.`)} target="_blank" rel="noreferrer">Quero saber mais <ArrowRight size={18} /></a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="catalog-callout">
+          <div class="catalog-icons"><Bike size={32} /><span></span><Sparkles size={32} /></div>
+          <div><strong>Também temos bikes, triciclos e acessórios.</strong><p>Peça o catálogo completo e veja o estoque disponível em São Gonçalo.</p></div>
+          <a class="button button-dark" href={wa('Olá! Quero receber o catálogo completo de veículos e acessórios da Gotrix São Gonçalo.')} target="_blank" rel="noreferrer">Receber catálogo <MessageCircle size={18} /></a>
+        </div>
+      </section>
+
+      <section class="decision-section">
+        <div class="section-shell">
+          <div class="section-heading light">
+            <div>
+              <span class="section-kicker">Não é só trocar de veículo</span>
+              <h2>É mudar a conta<br />da sua rotina.</h2>
+            </div>
+            <p>Compare abastecimento, manutenção e tempo perdido. A mobilidade elétrica começa a fazer sentido quando você olha o conjunto.</p>
+          </div>
+          <div class="benefit-grid">
+            <article><span>01</span><Leaf size={28} /><h3>Economia que aparece</h3><p>Menos gasto por quilômetro e uma rotina longe das variações do posto.</p></article>
+            <article><span>02</span><Timer size={28} /><h3>Recarga no seu tempo</h3><p>Carregue enquanto descansa e comece o dia com autonomia para rodar.</p></article>
+            <article><span>03</span><Wrench size={28} /><h3>Suporte depois da compra</h3><p>Peças, acessórios e assistência técnica com equipe local.</p></article>
+            <article><span>04</span><Zap size={28} /><h3>Silêncio, resposta e estilo</h3><p>Uma experiência leve, tecnológica e gostosa de pilotar todos os dias.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="calculator section-shell" id="economia">
+        <div class="calculator-copy">
+          <span class="section-kicker">Faça as contas</span>
+          <h2>Quanto o posto custa para você?</h2>
+          <p>Use sua média mensal para ter uma estimativa rápida da diferença entre abastecer e carregar.</p>
+          <div class="calc-note"><ShieldCheck size={20} /><span>Simulação transparente. Você pode ajustar todas as premissas.</span></div>
+        </div>
+        <div class="calculator-card">
+          <div class="calc-fields">
+            <label>Quilômetros por mês <span><output id="kmOutput">600</output> km</span><input id="kmRange" type="range" min="100" max="2500" value="600" step="50" /></label>
+            <label>Preço da gasolina <span>R$ <output id="fuelOutput">6,30</output></span><input id="fuelRange" type="range" min="5" max="9" value="6.3" step="0.1" /></label>
+            <label>Consumo do seu veículo <span><output id="consumptionOutput">35</output> km/l</span><input id="consumptionRange" type="range" min="15" max="50" value="35" step="1" /></label>
+          </div>
+          <div class="calc-result">
+            <span>Economia estimada por mês</span>
+            <strong>R$ <output id="savingOutput">95</output></strong>
+            <p>aprox. <b>R$ <output id="yearOutput">1.140</output></b> em 12 meses</p>
+            <a href={wa('Olá! Fiz a simulação no site e quero comparar o custo dos modelos Gotrix para a minha rotina.')} target="_blank" rel="noreferrer">Quero fazer uma comparação real <ArrowRight size={18} /></a>
+          </div>
+          <small>*Estimativa ilustrativa com consumo elétrico médio de 0,04 kWh/km e tarifa de R$ 1,05/kWh. Autonomia e custos variam por modelo, terreno, peso e condução.</small>
+        </div>
+      </section>
+
+      <section class="steps section-shell">
+        <div class="section-heading compact">
+          <div><span class="section-kicker">Seu próximo passo</span><h2>Da dúvida à escolha<br />em três conversas.</h2></div>
+        </div>
+        <div class="step-grid">
+          <article><span>1</span><h3>Conte sua rotina</h3><p>Distância, objetivo, preferência e faixa de investimento.</p></article>
+          <article><span>2</span><h3>Compare as melhores</h3><p>Receba opções com diferenças explicadas em linguagem simples.</p></article>
+          <article><span>3</span><h3>Decida com segurança</h3><p>Consulte estoque, condição, entrega e suporte pós-venda.</p></article>
+        </div>
+      </section>
+
+      <section class="faq section-shell" id="duvidas">
+        <div class="faq-title"><span class="section-kicker">Perguntas frequentes</span><h2>O que você precisa saber antes de escolher.</h2><p>Sem letras pequenas e sem mistério. Ficou alguma dúvida? Chame a equipe.</p></div>
+        <div class="faq-list">
+          {faqs.map(([question, answer], index) => (
+            <details open={index === 0}>
+              <summary>{question}<ChevronDown size={21} /></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <div class="final-bolt" aria-hidden="true"><Zap size={280} fill="currentColor" /></div>
+        <div class="section-shell final-inner">
+          <span class="section-kicker">Pronto para sair na frente?</span>
+          <h2>Sua rotina pode ficar<br /><span>mais leve hoje.</span></h2>
+          <p>Fale com a Gotrix São Gonçalo, receba o catálogo e descubra qual modelo faz sentido para você.</p>
+          <a class="button button-dark button-large" href={wa('Olá! Quero receber o catálogo e encontrar minha Gotrix ideal.')} target="_blank" rel="noreferrer"><MessageCircle size={21} /> Falar com a equipe agora</a>
+          <div class="contact-line"><span><MapPin size={17} /> R. Dr. Alfredo Backer, 579 — Alcântara</span><span>Seg–Sáb • Consulte o horário</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner section-shell">
+        <a class="brand footer-brand" href="#inicio"><img src="/images/gotrix-logo.webp" alt="Gotrix" width="164" height="54" /><span>São Gonçalo</span></a>
+        <p>Mobilidade elétrica, acessórios e assistência técnica perto de você.</p>
+        <div class="footer-links"><a href="https://www.instagram.com/gotrix.saogoncalo/" target="_blank" rel="noreferrer"><Instagram size={18} /> Instagram</a><a href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={18} /> WhatsApp</a></div>
+      </div>
+      <div class="footer-bottom section-shell"><span>© {new Date().getFullYear()} Gotrix São Gonçalo</span><span>*Especificações máximas informadas pelo fabricante. Confirme condições do modelo.</span></div>
+    </footer>
+
+    <a class="mobile-sticky" href={wa('Olá! Vim pelo site e quero ajuda para escolher minha Gotrix.')} target="_blank" rel="noreferrer"><MessageCircle size={20} fill="currentColor" /> Falar no WhatsApp <ArrowRight size={18} /></a>
+
+    <script>
+      const filterButtons = document.querySelectorAll('.filter');
+      const cards = document.querySelectorAll('.product-card');
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          filterButtons.forEach((item) => item.classList.remove('active'));
+          button.classList.add('active');
+          const filter = button.dataset.filter;
+          cards.forEach((card) => {
+            card.toggleAttribute('hidden', filter !== 'all' && card.dataset.category !== filter);
+          });
+        });
+      });
+
+      const fields = {
+        km: document.querySelector('#kmRange'),
+        fuel: document.querySelector('#fuelRange'),
+        consumption: document.querySelector('#consumptionRange'),
+      };
+      const format = (value, digits = 0) => new Intl.NumberFormat('pt-BR', { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(value);
+      const updateCalculator = () => {
+        const km = Number(fields.km.value);
+        const fuel = Number(fields.fuel.value);
+        const consumption = Number(fields.consumption.value);
+        const fuelCost = (km / consumption) * fuel;
+        const electricCost = km * 0.04 * 1.05;
+        const saving = Math.max(0, fuelCost - electricCost);
+        document.querySelector('#kmOutput').textContent = format(km);
+        document.querySelector('#fuelOutput').textContent = format(fuel, 2);
+        document.querySelector('#consumptionOutput').textContent = format(consumption);
+        document.querySelector('#savingOutput').textContent = format(saving);
+        document.querySelector('#yearOutput').textContent = format(saving * 12);
+      };
+      Object.values(fields).forEach((field) => field.addEventListener('input', updateCalculator));
+      updateCalculator();
+    </script>
+  </body>
+</html>
