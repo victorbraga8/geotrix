@@ -1,15 +1,18 @@
 ---
 import {
   ArrowRight,
+  ArrowUp,
   BatteryCharging,
   Bike,
   Check,
   ChevronDown,
   Gauge,
+  Fuel,
   Instagram,
   Leaf,
   MapPin,
   MessageCircle,
+  PlugZap,
   ShieldCheck,
   Sparkles,
   Timer,
@@ -115,15 +118,15 @@ const faqs = [
       <span class="topbar-note">Pronta entrega • Assistência técnica</span>
     </div>
 
-    <header class="site-header">
+    <header class="site-header" data-site-header>
       <a class="brand" href="#inicio" aria-label="Gotrix São Gonçalo — início">
         <img src="/images/gotrix-logo.webp" alt="Gotrix" width="164" height="54" />
         <span>São Gonçalo</span>
       </a>
       <nav aria-label="Navegação principal">
-        <a href="#modelos">Modelos</a>
-        <a href="#economia">Economia</a>
-        <a href="#duvidas">Dúvidas</a>
+        <a href="#modelos" data-nav-link>Modelos</a>
+        <a href="#economia" data-nav-link>Economia</a>
+        <a href="#duvidas" data-nav-link>Dúvidas</a>
       </nav>
       <a class="button button-small button-dark" href={wa('Olá! Vim pelo site da Gotrix São Gonçalo e quero ajuda para escolher meu modelo.')} target="_blank" rel="noreferrer">
         Falar com especialista <ArrowRight size={17} />
@@ -155,10 +158,7 @@ const faqs = [
           </div>
           <div class="hero-visual" data-tilt-surface>
             <div class="hero-word" aria-hidden="true">ELÉTRICA</div>
-            <div class="hero-light" aria-hidden="true"></div>
-            <div class="hero-grid" aria-hidden="true"></div>
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
+            <canvas class="hero-webgl" data-hero-webgl aria-hidden="true"></canvas>
             <img src="/images/x11-3000.png" alt="Scooter elétrica Gotrix X11 3000W" width="800" height="800" fetchpriority="high" />
             <span class="power-stamp"><Zap size={21} fill="currentColor" /> 3000W</span>
           </div>
@@ -171,10 +171,22 @@ const faqs = [
         </div>
       </section>
 
-      <section class="trust-strip" aria-label="Provas de confiança">
-        <div><strong>16,8 mil+</strong><span>pessoas acompanham a loja</span></div>
-        <div><Wrench size={24} /><span><strong>Assistência técnica</strong> perto de você</span></div>
-        <div><ShieldCheck size={24} /><span><strong>Compra orientada</strong> do primeiro contato ao pós-venda</span></div>
+      <section class="post-hero-cta" aria-labelledby="post-hero-title">
+        <div class="section-shell post-hero-inner">
+          <div class="post-hero-copy">
+            <span class="section-kicker">Escolha assistida</span>
+            <h2 id="post-hero-title">Sua rotina define<br /><span>a Gotrix certa.</span></h2>
+            <p>Conte como você se move. A equipe compara autonomia, potência e conforto para indicar somente o que faz sentido para você.</p>
+          </div>
+          <a class="button button-primary post-hero-action" href={wa('Olá! Quero descobrir qual modelo Gotrix combina com a minha rotina.')} target="_blank" rel="noreferrer">
+            Descobrir meu modelo <ArrowRight size={19} />
+          </a>
+          <div class="post-hero-proof" aria-label="Provas de confiança">
+            <div><strong>16,8 mil+</strong><span>acompanham a loja</span></div>
+            <div><Wrench size={22} /><span><strong>Suporte local</strong> antes e depois da compra</span></div>
+            <div><ShieldCheck size={22} /><span><strong>Comparação clara</strong> sem empurrar o mais caro</span></div>
+          </div>
+        </div>
       </section>
 
       <section class="catalog section-shell" id="modelos">
@@ -225,6 +237,11 @@ const faqs = [
       </section>
 
       <section class="decision-section">
+        <div class="section-video decision-video" aria-hidden="true">
+          <video muted loop playsinline preload="metadata" poster="/video/urban-night-poster.jpg" data-background-video data-start-time="0">
+            <source src="/video/urban-night.webm" type="video/webm" />
+          </video>
+        </div>
         <div class="section-shell">
           <div class="section-heading light">
             <div>
@@ -242,37 +259,51 @@ const faqs = [
         </div>
       </section>
 
-      <section class="calculator section-shell" id="economia">
-        <div class="calculator-copy">
-          <span class="section-kicker">Faça as contas</span>
-          <h2>Quanto o posto custa para você?</h2>
-          <p>Use sua média mensal para ter uma estimativa rápida da diferença entre abastecer e carregar.</p>
-          <div class="calc-note"><ShieldCheck size={20} /><span>Simulação transparente. Você pode ajustar todas as premissas.</span></div>
-        </div>
-        <div class="calculator-card">
-          <div class="calc-fields">
-            <label>Quilômetros por mês <span><output id="kmOutput">600</output> km</span><input id="kmRange" type="range" min="100" max="2500" value="600" step="50" /></label>
-            <label>Preço da gasolina <span>R$ <output id="fuelOutput">6,30</output></span><input id="fuelRange" type="range" min="5" max="9" value="6.3" step="0.1" /></label>
-            <label>Consumo do seu veículo <span><output id="consumptionOutput">35</output> km/l</span><input id="consumptionRange" type="range" min="15" max="50" value="35" step="1" /></label>
+      <section class="calculator-section" id="economia">
+        <div class="calculator section-shell">
+          <div class="calculator-copy">
+            <span class="section-kicker">Evidência para decidir</span>
+            <h2>Quanto o posto custa para você?</h2>
+            <p>Transforme sua quilometragem em uma comparação visual. Cada ajuste mostra quanto da sua rotina pode deixar de depender da gasolina.</p>
+            <div class="calculator-context">
+              <span><strong>01</strong> Ajuste sua rotina</span>
+              <span><strong>02</strong> Compare os custos</span>
+              <span><strong>03</strong> Decida com evidência</span>
+            </div>
+            <div class="calc-note"><ShieldCheck size={20} /><span>Simulação transparente. Todas as premissas podem ser ajustadas.</span></div>
           </div>
-          <div class="calc-result">
-            <span>Economia estimada por mês</span>
-            <strong>R$ <output id="savingOutput">95</output></strong>
-            <p>aprox. <b>R$ <output id="yearOutput">1.140</output></b> em 12 meses</p>
-            <a href={wa('Olá! Fiz a simulação no site e quero comparar o custo dos modelos Gotrix para a minha rotina.')} target="_blank" rel="noreferrer">Quero fazer uma comparação real <ArrowRight size={18} /></a>
+          <div class="calculator-visual">
+            <div class="calculator-card">
+              <div class="calc-card-head"><span>Simulador de economia</span><strong>Seu cenário</strong></div>
+              <div class="calc-fields">
+                <label>Quilômetros por mês <span><output id="kmOutput">600</output> km</span><input id="kmRange" type="range" min="100" max="2500" value="600" step="50" /></label>
+                <label>Preço da gasolina <span>R$ <output id="fuelOutput">6,30</output></span><input id="fuelRange" type="range" min="5" max="9" value="6.3" step="0.1" /></label>
+                <label>Consumo do seu veículo <span><output id="consumptionOutput">35</output> km/l</span><input id="consumptionRange" type="range" min="15" max="50" value="35" step="1" /></label>
+              </div>
+              <div class="calc-comparison" aria-label="Comparação mensal estimada">
+                <div class="calc-cost fuel-cost"><span><Fuel size={17} /> Gasolina</span><strong>R$ <output id="fuelCostOutput">108</output></strong><i><b id="fuelCostBar"></b></i></div>
+                <div class="calc-cost electric-cost"><span><PlugZap size={17} /> Elétrico</span><strong>R$ <output id="electricCostOutput">25</output></strong><i><b id="electricCostBar"></b></i></div>
+              </div>
+              <div class="calc-result" aria-live="polite">
+                <span>Valor que pode deixar de ir para combustível</span>
+                <strong>R$ <output id="savingOutput">83</output></strong>
+                <p>aprox. <b>R$ <output id="yearOutput">996</output></b> em 12 meses</p>
+                <a href={wa('Olá! Fiz a simulação no site e quero comparar o custo dos modelos Gotrix para a minha rotina.')} target="_blank" rel="noreferrer">Transformar estimativa em proposta <ArrowRight size={18} /></a>
+              </div>
+              <small>*Estimativa ilustrativa com consumo elétrico médio de 0,04 kWh/km e tarifa de R$ 1,05/kWh. Autonomia e custos variam por modelo, terreno, peso e condução.</small>
+            </div>
           </div>
-          <small>*Estimativa ilustrativa com consumo elétrico médio de 0,04 kWh/km e tarifa de R$ 1,05/kWh. Autonomia e custos variam por modelo, terreno, peso e condução.</small>
         </div>
       </section>
 
       <section class="steps section-shell">
         <div class="section-heading compact">
-          <div><span class="section-kicker">Seu próximo passo</span><h2>Da dúvida à escolha<br />em três conversas.</h2></div>
+          <div><span class="section-kicker">Seu próximo passo</span><h2 class="steps-title"><span>Da dúvida à escolha</span><span>em três conversas.</span></h2></div>
         </div>
         <div class="step-grid">
-          <article><span>1</span><h3>Conte sua rotina</h3><p>Distância, objetivo, preferência e faixa de investimento.</p></article>
-          <article><span>2</span><h3>Compare as melhores</h3><p>Receba opções com diferenças explicadas em linguagem simples.</p></article>
-          <article><span>3</span><h3>Decida com segurança</h3><p>Consulte estoque, condição, entrega e suporte pós-venda.</p></article>
+          <article><div class="step-heading"><span>1</span><h3>Conte sua rotina</h3></div><p>Distância, objetivo, preferência e faixa de investimento.</p></article>
+          <article><div class="step-heading"><span>2</span><h3>Compare as melhores</h3></div><p>Receba opções com diferenças explicadas em linguagem simples.</p></article>
+          <article><div class="step-heading"><span>3</span><h3>Decida com segurança</h3></div><p>Consulte estoque, condição, entrega e suporte pós-venda.</p></article>
         </div>
       </section>
 
@@ -289,29 +320,50 @@ const faqs = [
       </section>
 
       <section class="final-cta">
-        <div class="final-bolt" aria-hidden="true"><Zap size={280} fill="currentColor" /></div>
+        <div class="section-video final-video" aria-hidden="true">
+          <video muted loop playsinline preload="metadata" poster="/video/urban-night-poster.jpg" data-background-video data-start-time="4.5">
+            <source src="/video/urban-night.webm" type="video/webm" />
+          </video>
+        </div>
         <div class="section-shell final-inner">
           <span class="section-kicker">Pronto para sair na frente?</span>
-          <h2><span class="headline-solid">Sua rotina pode ficar</span><span class="outline-heading">mais leve hoje.</span></h2>
-          <p>Fale com a Gotrix São Gonçalo, receba o catálogo e descubra qual modelo faz sentido para você.</p>
-          <a class="button button-dark button-large" href={wa('Olá! Quero receber o catálogo e encontrar minha Gotrix ideal.')} target="_blank" rel="noreferrer"><MessageCircle size={21} /> Falar com a equipe agora</a>
+          <h2><span class="final-title-line">Sua rotina pode ficar</span><span class="final-title-accent">mais leve hoje.</span></h2>
+          <p>Menos dependência do posto. Mais autonomia para escolher como, quando e até onde você quer ir.</p>
+          <div class="final-actions">
+            <a class="button button-primary button-large" href={wa('Olá! Quero receber o catálogo e encontrar minha Gotrix ideal.')} target="_blank" rel="noreferrer"><MessageCircle size={21} /> Encontrar minha Gotrix</a>
+            <a class="final-secondary" href="#modelos">Rever os modelos <ArrowRight size={18} /></a>
+          </div>
+          <div class="final-proof"><span><Check size={16} /> Atendimento humano</span><span><Check size={16} /> Estoque local</span><span><Check size={16} /> Pós-venda próximo</span></div>
           <div class="contact-line"><span><MapPin size={17} /> R. Dr. Alfredo Backer, 579 — Alcântara</span><span>Seg–Sáb • Consulte o horário</span></div>
         </div>
       </section>
     </main>
 
     <footer>
+      <div class="footer-product" aria-hidden="true"></div>
       <div class="footer-inner section-shell">
-        <a class="brand footer-brand" href="#inicio"><img src="/images/gotrix-logo.webp" alt="Gotrix" width="164" height="54" /><span>São Gonçalo</span></a>
-        <p>Mobilidade elétrica, acessórios e assistência técnica perto de você.</p>
-        <div class="footer-links"><a href="https://www.instagram.com/gotrix.saogoncalo/" target="_blank" rel="noreferrer"><Instagram size={18} /> Instagram</a><a href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={18} /> WhatsApp</a></div>
+        <div class="footer-about">
+          <a class="brand footer-brand" href="#inicio"><img src="/images/gotrix-logo.webp" alt="Gotrix" width="164" height="54" /><span>São Gonçalo</span></a>
+          <p>Mobilidade elétrica, acessórios e assistência técnica com atendimento próximo e escolha orientada.</p>
+          <!-- <p class="footer-media-credit"><a href="https://commons.wikimedia.org/wiki/File:Cars_Passing_by_at_Night.webm" target="_blank" rel="noreferrer">Maximilian Schönherr / CC BY-SA 4.0</a></p> -->
+          <div class="footer-social"><a href="https://www.instagram.com/gotrix.saogoncalo/" target="_blank" rel="noreferrer"><Instagram size={18} /> Instagram</a><a href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={18} /> WhatsApp</a></div>
+        </div>
+        <div class="footer-column"><strong>Explore</strong><a href="#modelos">Modelos</a><a href="#economia">Economia</a><a href="#duvidas">Perguntas frequentes</a></div>
+        <div class="footer-column footer-contact"><strong>Visite a loja</strong><span>R. Dr. Alfredo Backer, 579</span><span>Alcântara — São Gonçalo</span><span>Seg–Sáb • Consulte o horário</span></div>
       </div>
-      <div class="footer-bottom section-shell"><span>© {new Date().getFullYear()} Gotrix São Gonçalo</span><span>*Especificações máximas informadas pelo fabricante. Confirme condições do modelo.</span></div>
+      <div class="footer-bottom-bar">
+        <div class="footer-bottom section-shell">
+          <span>Gotrix São Gonçalo © {new Date().getFullYear()}</span>
+        </div>
+      </div>
     </footer>
 
+    <button class="back-to-top" type="button" aria-label="Voltar ao topo" data-back-to-top><ArrowUp size={19} /></button>
     <a class="mobile-sticky" href={wa('Olá! Vim pelo site e quero ajuda para escolher minha Gotrix.')} target="_blank" rel="noreferrer"><MessageCircle size={20} fill="currentColor" /> Falar no WhatsApp <ArrowRight size={18} /></a>
 
     <script>
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       const filterButtons = document.querySelectorAll('.filter');
       const cards = document.querySelectorAll('.product-card');
       filterButtons.forEach((button) => {
@@ -331,6 +383,27 @@ const faqs = [
         consumption: document.querySelector('#consumptionRange'),
       };
       const format = (value, digits = 0) => new Intl.NumberFormat('pt-BR', { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(value);
+      const outputAnimations = new WeakMap();
+      const animateOutput = (output, value, digits = 0) => {
+        const previousValue = Number(output.dataset.value ?? value);
+        output.dataset.value = String(value);
+        cancelAnimationFrame(outputAnimations.get(output));
+
+        if (reducedMotion || !Number.isFinite(previousValue)) {
+          output.textContent = format(value, digits);
+          return;
+        }
+
+        const startedAt = performance.now();
+        const tick = (time) => {
+          const progress = Math.min(1, (time - startedAt) / 360);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          output.textContent = format(previousValue + (value - previousValue) * eased, digits);
+          if (progress < 1) outputAnimations.set(output, requestAnimationFrame(tick));
+        };
+        outputAnimations.set(output, requestAnimationFrame(tick));
+      };
+
       const updateCalculator = () => {
         const km = Number(fields.km.value);
         const fuel = Number(fields.fuel.value);
@@ -341,42 +414,247 @@ const faqs = [
         document.querySelector('#kmOutput').textContent = format(km);
         document.querySelector('#fuelOutput').textContent = format(fuel, 2);
         document.querySelector('#consumptionOutput').textContent = format(consumption);
-        document.querySelector('#savingOutput').textContent = format(saving);
-        document.querySelector('#yearOutput').textContent = format(saving * 12);
+        animateOutput(document.querySelector('#fuelCostOutput'), fuelCost);
+        animateOutput(document.querySelector('#electricCostOutput'), electricCost);
+        animateOutput(document.querySelector('#savingOutput'), saving);
+        animateOutput(document.querySelector('#yearOutput'), saving * 12);
+        document.querySelector('#fuelCostBar').style.setProperty('--bar-width', '100%');
+        document.querySelector('#electricCostBar').style.setProperty('--bar-width', `${Math.max(8, electricCost / fuelCost * 100)}%`);
       };
       Object.values(fields).forEach((field) => field.addEventListener('input', updateCalculator));
       updateCalculator();
 
+      const siteHeader = document.querySelector('[data-site-header]');
+      const backToTop = document.querySelector('[data-back-to-top]');
+      const navLinks = [...document.querySelectorAll('[data-nav-link]')];
+      const navSections = navLinks
+        .map((link) => {
+          const target = link.getAttribute('href');
+          return target ? document.querySelector(target) : null;
+        })
+        .filter(Boolean);
+      let scrollFrame;
+      const updateActiveNav = () => {
+        const readingLine = window.scrollY + window.innerHeight * .38;
+        const activeSection = navSections.reduce((current, section) => (
+          section.offsetTop <= readingLine ? section : current
+        ), null);
+
+        navLinks.forEach((link) => {
+          const isActive = activeSection && link.getAttribute('href') === `#${activeSection.id}`;
+          link.classList.toggle('is-active', Boolean(isActive));
+          if (isActive) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      };
+      const updateScrollState = () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0;
+        siteHeader?.classList.toggle('is-scrolled', window.scrollY > 32);
+        backToTop?.classList.toggle('is-visible', window.scrollY > window.innerHeight * .8);
+        backToTop?.style.setProperty('--scroll-progress', `${progress * 360}deg`);
+        updateActiveNav();
+      };
+      window.addEventListener('scroll', () => {
+        cancelAnimationFrame(scrollFrame);
+        scrollFrame = requestAnimationFrame(updateScrollState);
+      }, { passive: true });
+      navLinks.forEach((link) => link.addEventListener('click', () => {
+        navLinks.forEach((item) => item.classList.toggle('is-active', item === link));
+      }));
+      backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }));
+      updateScrollState();
+
+      if (!reducedMotion) {
+        const videoObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const video = entry.target;
+            video.play().catch(() => {});
+            observer.unobserve(video);
+          });
+        }, { rootMargin: '240px 0px' });
+        document.querySelectorAll('[data-background-video]').forEach((video) => {
+          const setStartTime = () => {
+            const startTime = Number(video.dataset.startTime ?? 0);
+            if (Number.isFinite(startTime) && video.duration > startTime) video.currentTime = startTime;
+          };
+          if (video.readyState >= 1) setStartTime();
+          else video.addEventListener('loadedmetadata', setStartTime, { once: true });
+          videoObserver.observe(video);
+        });
+      }
+
       const tiltCard = document.querySelector('[data-tilt-card]');
       const tiltSurface = document.querySelector('[data-tilt-surface]');
-      const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const webglCanvas = document.querySelector('[data-hero-webgl]');
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const compactViewport = window.matchMedia('(max-width: 619px)').matches;
 
-      if (tiltCard && tiltSurface && canTilt) {
-        let frame;
+      const initHeroScene = async () => {
+        if (!tiltCard || !tiltSurface || !(webglCanvas instanceof HTMLCanvasElement)) return;
 
-        const resetTilt = () => {
-          tiltCard.style.removeProperty('--tilt-x');
-          tiltCard.style.removeProperty('--tilt-y');
-          tiltCard.style.removeProperty('--pointer-x');
-          tiltCard.style.removeProperty('--pointer-y');
+        const THREE = await import('../scripts/three-scene-runtime.js').catch(() => null);
+        if (!THREE) {
+          webglCanvas.hidden = true;
+          return;
+        }
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: webglCanvas,
+            alpha: true,
+            antialias: !compactViewport,
+            powerPreference: 'high-performance',
+          });
+        } catch {
+          webglCanvas.hidden = true;
+          return;
+        }
+        renderer.setClearColor(0x000000, 0);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, compactViewport ? 1.25 : 1.75));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.08;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(32, 1, .1, 50);
+        camera.position.set(0, .38, 8.4);
+        camera.lookAt(0, -.08, 0);
+
+        const stage = new THREE.Group();
+        stage.position.y = -.08;
+        scene.add(stage);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 1.35));
+        const keyLight = new THREE.DirectionalLight(0xffffff, 4.4);
+        keyLight.position.set(-3.2, 4.6, 6);
+        scene.add(keyLight);
+        const rimLight = new THREE.PointLight(0xf2ee00, 19, 12, 1.8);
+        rimLight.position.set(3.4, .8, 3.2);
+        scene.add(rimLight);
+
+        const rimMaterial = new THREE.MeshPhysicalMaterial({
+          color: 0xf1f2ed,
+          metalness: 1,
+          roughness: .16,
+          clearcoat: .9,
+          transparent: true,
+          opacity: .46,
+        });
+        const renderables = [];
+        const createMesh = (geometry, material, parent = stage) => {
+          const mesh = new THREE.Mesh(geometry, material);
+          parent.add(mesh);
+          renderables.push(mesh);
+          return mesh;
         };
 
-        tiltSurface.addEventListener('pointermove', (event) => {
+        const createWheel = (x, scale = 1) => {
+          const wheel = new THREE.Group();
+          wheel.position.set(x, -1.05, -.45);
+          wheel.scale.setScalar(scale);
+          stage.add(wheel);
+
+          createMesh(new THREE.TorusGeometry(.42, .026, 6, compactViewport ? 28 : 48), rimMaterial, wheel);
+          const hub = createMesh(new THREE.CylinderGeometry(.12, .12, .18, compactViewport ? 16 : 28), rimMaterial, wheel);
+          hub.rotation.x = Math.PI / 2;
+
+          const spokeCount = compactViewport ? 4 : 6;
+          for (let index = 0; index < spokeCount; index += 1) {
+            const spoke = createMesh(new THREE.CylinderGeometry(.012, .018, .72, 6), rimMaterial, wheel);
+            spoke.rotation.z = index * Math.PI / spokeCount;
+          }
+          return wheel;
+        };
+
+        const wheels = [createWheel(-1.23, 1.04), createWheel(1.38, .9)];
+
+        let pointerX = 0;
+        let pointerY = 0;
+        let currentX = 0;
+        let currentY = 0;
+        let animationFrame;
+        let isVisible = true;
+        let previousRender = 0;
+
+        const resizeScene = () => {
           const bounds = tiltSurface.getBoundingClientRect();
-          const x = (event.clientX - bounds.left) / bounds.width;
-          const y = (event.clientY - bounds.top) / bounds.height;
+          renderer.setSize(bounds.width, bounds.height, false);
+          camera.aspect = bounds.width / bounds.height;
+          camera.updateProjectionMatrix();
+          if (reducedMotion) renderer.render(scene, camera);
+        };
 
-          cancelAnimationFrame(frame);
-          frame = requestAnimationFrame(() => {
-            tiltCard.style.setProperty('--tilt-x', `${(y - .5) * -9}deg`);
-            tiltCard.style.setProperty('--tilt-y', `${(x - .5) * 12}deg`);
-            tiltCard.style.setProperty('--pointer-x', `${x * 100}%`);
-            tiltCard.style.setProperty('--pointer-y', `${y * 100}%`);
-          });
-        });
+        const updatePointer = (event) => {
+          const bounds = tiltSurface.getBoundingClientRect();
+          pointerX = ((event.clientX - bounds.left) / bounds.width - .5) * 2;
+          pointerY = ((event.clientY - bounds.top) / bounds.height - .5) * 2;
 
-        tiltSurface.addEventListener('pointerleave', resetTilt);
+          if (finePointer && !reducedMotion) {
+            tiltCard.style.setProperty('--tilt-x', `${pointerY * -4.5}deg`);
+            tiltCard.style.setProperty('--tilt-y', `${pointerX * 6}deg`);
+          }
+        };
+
+        const resetPointer = () => {
+          pointerX = 0;
+          pointerY = 0;
+          tiltCard.style.removeProperty('--tilt-x');
+          tiltCard.style.removeProperty('--tilt-y');
+        };
+
+        const renderScene = (time = 0) => {
+          if (!isVisible) return;
+
+          animationFrame = requestAnimationFrame(renderScene);
+          if (compactViewport && time - previousRender < 32) return;
+          previousRender = time;
+
+          currentX += (pointerX - currentX) * .045;
+          currentY += (pointerY - currentY) * .045;
+          stage.rotation.y = currentX * .13;
+          stage.rotation.x = currentY * .07;
+          wheels.forEach((wheel, index) => { wheel.rotation.z -= index === 0 ? .0031 : .0027; });
+          camera.position.x = currentX * .28;
+          camera.position.y = .45 - currentY * .18;
+          camera.lookAt(0, -.08, 0);
+          renderer.render(scene, camera);
+        };
+
+        const visibilityObserver = new IntersectionObserver(([entry]) => {
+          isVisible = entry.isIntersecting;
+          if (isVisible && !reducedMotion) {
+            cancelAnimationFrame(animationFrame);
+            animationFrame = requestAnimationFrame(renderScene);
+          } else {
+            cancelAnimationFrame(animationFrame);
+          }
+        }, { threshold: .05 });
+
+        const resizeObserver = new ResizeObserver(resizeScene);
+        resizeObserver.observe(tiltSurface);
+        visibilityObserver.observe(tiltSurface);
+        tiltSurface.addEventListener('pointermove', updatePointer, { passive: true });
+        tiltSurface.addEventListener('pointerleave', resetPointer);
+        resizeScene();
+        if (reducedMotion) renderer.render(scene, camera);
+
+        window.addEventListener('pagehide', () => {
+          cancelAnimationFrame(animationFrame);
+          resizeObserver.disconnect();
+          visibilityObserver.disconnect();
+          renderables.forEach((mesh) => mesh.geometry.dispose());
+          rimMaterial.dispose();
+          renderer.dispose();
+        }, { once: true });
+      };
+
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(initHeroScene, { timeout: 800 });
+      } else {
+        window.setTimeout(initHeroScene, 0);
       }
     </script>
   </body>
