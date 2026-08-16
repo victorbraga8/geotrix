@@ -12,6 +12,7 @@
     "@astrojs/sitemap": "^3.5.1",
     "astro": "^5.13.5",
     "lucide-astro": "^0.544.0",
+    "simple-icons": "^16.28.0",
     "three": "^0.185.1"
   }
 }
